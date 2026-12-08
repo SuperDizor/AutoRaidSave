@@ -28,7 +28,21 @@ namespace AutoRaidSave
                 "If disabled, no automatic save will be triggered."
             );
 
-            list.Gap();
+            list.GapLine();
+
+            list.Label("Save on threat types:");
+
+            list.CheckboxLabeled(
+                "Save on major threats (raids, sieges, mech clusters)",
+                ref Settings.saveOnMajorThreats
+            );
+
+            list.CheckboxLabeled(
+                "Save on minor threats (small raids, ambushes)",
+                ref Settings.saveOnMinorThreats
+            );
+
+            list.GapLine();
 
             list.Label($"Cooldown between saves (minutes): {Settings.cooldownMinutes}");
             Settings.cooldownMinutes = (int)list.Slider(Settings.cooldownMinutes, 0, 30);

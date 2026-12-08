@@ -14,7 +14,7 @@ The save is triggered **after the raid is fully generated**, ensuring that enemi
 - 🔄 Option to **overwrite a single autosave** or create new saves
 - ⏳ Configurable **cooldown** between saves
 - 🧪 Optional **debug logging**
-- ⚙️ Fully compatible with **RimWorld 1.6**
+- ⚙️ Fully compatible with **RimWorld 1.6 and 1.7**
 
 ---
 
@@ -42,7 +42,7 @@ All settings are saved automatically and persist between sessions.
 
 ## 📦 Requirements
 
-- **RimWorld 1.6**
+- **RimWorld 1.6 or 1.7**
 - **Harmony**  
   Workshop: https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077
 

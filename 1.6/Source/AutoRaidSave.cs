@@ -12,7 +12,7 @@ namespace AutoRaidSave
     {
         static AutoRaidSave_Init()
         {
-            Log.Message("[AutoRaidSave] Mod loaded — initialization.");
+            AutoRaidSaveLog.Debug("Mod loaded — initialization.");
 
             var harmony = new Harmony("com.montmod.autoraidsave");
 
@@ -28,11 +28,11 @@ namespace AutoRaidSave
 
             if (target == null)
             {
-                Log.Error("[AutoRaidSave] CRITICAL ERROR: No ReceiveLetter overload found.");
+                AutoRaidSaveLog.Error("CRITICAL ERROR: No ReceiveLetter overload found.");
                 return;
             }
 
-            Log.Message($"[AutoRaidSave] Targeting ReceiveLetter method: {target}");
+            AutoRaidSaveLog.Debug($"Targeting ReceiveLetter method: {target}");
 
             harmony.Patch(
                 target,
@@ -42,7 +42,7 @@ namespace AutoRaidSave
                 )
             );
 
-            Log.Message("[AutoRaidSave] ReceiveLetter patch applied successfully.");
+            AutoRaidSaveLog.Debug("ReceiveLetter patch applied successfully.");
         }
     }
 
@@ -54,51 +54,66 @@ namespace AutoRaidSave
             if (let?.def == null)
                 return;
 
-            // Threat letters (red events)
-            if (let.def == LetterDefOf.ThreatBig ||
-                let.def == LetterDefOf.ThreatSmall)
+            bool isMajorThreat = let.def == LetterDefOf.ThreatBig;
+            bool isMinorThreat = let.def == LetterDefOf.ThreatSmall;
+
+            if ((isMajorThreat && !AutoRaidSaveMod.Settings.saveOnMajorThreats) ||
+                (isMinorThreat && !AutoRaidSaveMod.Settings.saveOnMinorThreats))
             {
-                Log.Message($"[AutoRaidSave] Threat letter detected: {let.def.defName}");
+                AutoRaidSaveLog.Debug("Threat type ignored by settings.");
+                return;
+            }
 
-                try
+            // If it's not a threat we care about at all
+            if (!isMajorThreat && !isMinorThreat)
+                return;
+
+            AutoRaidSaveLog.Debug($"Threat letter detected: {let.def.defName}");
+
+            try
+            {
+                if (!AutoRaidSaveMod.Settings.enabled)
+                    return;
+
+                // Cooldown check
+                if (!AutoRaidSaveUtility.TryBeginSave())
                 {
-                    if (!AutoRaidSaveMod.Settings.enabled)
-                        return;
+                    AutoRaidSaveLog.Debug("Cooldown active or save already pending, save skipped.");
+                    return;
+                }
 
-                    // Cooldown check
-                    if (AutoRaidSaveUtility.InCooldown())
+                string saveName = AutoRaidSaveMod.Settings.overwriteSave
+                    ? "AutoSaveRaid"
+                    : $"AutoSaveRaid_{let.def.defName}_{DateTime.Now:yyyyMMdd_HHmmss}";
+
+                // Delay save until raid generation is fully completed
+                LongEventHandler.ExecuteWhenFinished(() =>
+                {
+                    try
                     {
-                        if (AutoRaidSaveMod.Settings.debugLogging)
-                            Log.Message("[AutoRaidSave] Cooldown active, save skipped.");
+                        if (AutoRaidSaveUtility.InCooldown())
+                        {
+                            AutoRaidSaveUtility.CancelPendingSave();
+                            AutoRaidSaveLog.Debug("Cooldown became active before delayed save; save skipped.");
+                            return;
+                        }
 
-                        return;
+                        GameDataSaveLoader.SaveGame(saveName);
+                        AutoRaidSaveUtility.MarkSaved();
+
+                        AutoRaidSaveLog.Debug("Save completed after raid generation.");
                     }
-
-                    string saveName = AutoRaidSaveMod.Settings.overwriteSave
-                        ? "AutoSaveRaid"
-                        : $"AutoSaveRaid_{let.def.defName}_{DateTime.Now:yyyyMMdd_HHmmss}";
-
-                    // Delay save until raid generation is fully completed
-                    LongEventHandler.ExecuteWhenFinished(() =>
+                    catch (Exception ex)
                     {
-                        try
-                        {
-                            GameDataSaveLoader.SaveGame(saveName);
-                            AutoRaidSaveUtility.MarkSaved();
-
-                            if (AutoRaidSaveMod.Settings.debugLogging)
-                                Log.Message("[AutoRaidSave] Save completed after raid generation.");
-                        }
-                        catch (Exception ex)
-                        {
-                            Log.Error("[AutoRaidSave] Delayed save error: " + ex);
-                        }
-                    });
-                }
-                catch (Exception ex)
-                {
-                    Log.Error("[AutoRaidSave] Save error: " + ex);
-                }
+                        AutoRaidSaveUtility.CancelPendingSave();
+                        AutoRaidSaveLog.Error("Delayed save error: " + ex);
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                AutoRaidSaveUtility.CancelPendingSave();
+                AutoRaidSaveLog.Error("Save error: " + ex);
             }
         }
     }

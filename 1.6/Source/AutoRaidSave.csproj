@@ -58,6 +58,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AutoRaidSave.cs" />
+    <Compile Include="AutoRaidSaveLog.cs" />
     <Compile Include="AutoRaidSaveMod.cs" />
     <Compile Include="AutoRaidSaveSettings.cs" />
     <Compile Include="AutoRaidSaveUtility.cs" />

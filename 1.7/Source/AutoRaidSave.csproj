@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RimWorldPath Condition="'$(RimWorldPath)' == ''">$(MSBuildProjectDirectory)\Assemblies</RimWorldPath>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>AutoRaidSave</AssemblyName>
+    <RootNamespace>AutoRaidSave</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <LangVersion>latest</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <NoStdLib>true</NoStdLib>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(RimWorldPath)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="RimWorld" HintPath="$(RimWorldPath)\RimWorld.dll" Private="false" />
+    <Reference Include="UnityStubs" HintPath="$(RimWorldPath)\UnityStubs.dll" Private="false" />
+    <Reference Include="mscorlib" HintPath="$(RimWorldPath)\mscorlib.dll" Private="false" />
+    <Reference Include="System.Private.CoreLib" HintPath="$(RimWorldPath)\System.Private.CoreLib.dll" Private="false" />
+    <Reference Include="System.Runtime" HintPath="$(RimWorldPath)\System.Runtime.dll" Private="false" />
+    <Reference Include="System.Linq" HintPath="$(RimWorldPath)\System.Linq.dll" Private="false" />
+    <Reference Include="System.Collections" HintPath="$(RimWorldPath)\System.Collections.dll" Private="false" />
+    <Reference Include="System.Reflection" HintPath="$(RimWorldPath)\System.Reflection.dll" Private="false" />
+    <Reference Include="System.Runtime.InteropServices" HintPath="$(RimWorldPath)\System.Runtime.InteropServices.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="Assemblies\0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="*.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+</Project>

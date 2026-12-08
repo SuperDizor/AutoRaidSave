@@ -10,3 +10,7 @@ C:\Users\felix\AppData\Local\RimSort\instances\testing\RimWorld\Mods\AutoRaidSav
 C:\Users\felix\AppData\Local\RimSort\instances\testing\RimWorld\Mods\AutoRaidSave\1.6\Source\obj\Release\AutoRaid.6127C8BD.Up2Date
 C:\Users\felix\AppData\Local\RimSort\instances\testing\RimWorld\Mods\AutoRaidSave\1.6\Source\obj\Release\AutoRaidSave.dll
 C:\Users\felix\AppData\Local\RimSort\instances\testing\RimWorld\Mods\AutoRaidSave\1.6\Source\obj\Release\AutoRaidSave.pdb
+C:\Users\felix\OneDrive\Documents\Rimworld\AutoRaidSave\1.6\Source\obj\Release\AutoRaidSave.dll
+C:\Users\felix\OneDrive\Documents\Rimworld\AutoRaidSave\1.6\Source\obj\Release\AutoRaidSave.pdb
+C:\Users\felix\OneDrive\Documents\Rimworld\AutoRaidSave\1.6\Source\obj\Release\AutoRaidSave.csproj.AssemblyReference.cache
+C:\Users\felix\OneDrive\Documents\Rimworld\AutoRaidSave\1.6\Source\obj\Release\AutoRaidSave.csproj.CoreCompileInputs.cache

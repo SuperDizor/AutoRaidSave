@@ -6,6 +6,16 @@ namespace AutoRaidSave
     public static class AutoRaidSaveUtility
     {
         private static DateTime lastSaveTime = DateTime.MinValue;
+        private static bool savePending;
+
+        public static bool TryBeginSave()
+        {
+            if (savePending || InCooldown())
+                return false;
+
+            savePending = true;
+            return true;
+        }
 
         public static bool InCooldown()
         {
@@ -19,6 +29,12 @@ namespace AutoRaidSave
         public static void MarkSaved()
         {
             lastSaveTime = DateTime.Now;
+            savePending = false;
+        }
+
+        public static void CancelPendingSave()
+        {
+            savePending = false;
         }
     }
 }
